@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>志木モデル チェックリスト</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:#dbe3ee;
+      --primary:#1d4ed8;
+      --primary-dark:#1e40af;
+      --danger:#b91c1c;
+      --warn:#b45309;
+      --ok:#166534;
+      --soft-blue:#eff6ff;
+      --soft-red:#fef2f2;
+      --soft-yellow:#fffbeb;
+      --soft-green:#f0fdf4;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius:18px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.7;
+    }
+
+    .wrap{
+      max-width:920px;
+      margin:0 auto;
+      padding:20px 16px 48px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);
+      border:1px solid #cfe0ff;
+      border-radius:24px;
+      padding:26px 20px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      font-size:30px;
+      line-height:1.35;
+    }
+
+    .hero p{
+      margin:0;
+      font-size:18px;
+      color:#334155;
+    }
+
+    .hero-strong{
+      display:block;
+      font-weight:900;
+      font-size:20px;
+      color:#0f172a;
+      margin-bottom:8px;
+    }
+
+    .note{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      margin-bottom:18px;
+      box-shadow:var(--shadow);
+      font-size:17px;
+    }
+
+    .sticky-top{
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter:blur(8px);
+      background:rgba(245,247,251,.94);
+      padding:10px 0 14px;
+      margin-bottom:10px;
+    }
+
+    .progress-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:14px 16px;
+    }
+
+    .progress-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+      font-size:16px;
+      font-weight:700;
+    }
+
+    .progress-bar{
+      width:100%;
+      height:14px;
+      background:#e5edf8;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress-fill{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#3b82f6,#1d4ed8);
+      transition:width .25s ease;
+    }
+
+    .step-wrap{
+      display:none;
+    }
+
+    .step-wrap.active{
+      display:block;
+    }
+
+    .section{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:20px 16px 22px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+
+    .section h2{
+      margin:0 0 6px;
+      font-size:24px;
+      line-height:1.4;
+    }
+
+    .section .desc{
+      margin:0 0 12px;
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .section-message{
+      background:#f8fafc;
+      border:1px solid #dbe3ee;
+      border-radius:16px;
+      padding:12px 14px;
+      font-size:16px;
+      font-weight:700;
+      color:#334155;
+      margin-bottom:10px;
+    }
+
+    .q{
+      border-top:1px solid #e8eef7;
+      padding:16px 0;
+    }
+
+    .q:first-of-type{
+      border-top:none;
+      padding-top:4px;
+    }
+
+    .q-title{
+      font-size:20px;
+      font-weight:700;
+      line-height:1.55;
+      margin-bottom:12px;
+    }
+
+    .options{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .opt{
+      flex:1 1 180px;
+      min-width:150px;
+    }
+
+    .opt input{
+      display:none;
+    }
+
+    .opt label{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      text-align:center;
+      padding:20px 14px;
+      min-height:68px;
+      border:2px solid #cbd5e1;
+      border-radius:16px;
+      background:#fff;
+      font-size:20px;
+      font-weight:800;
+      cursor:pointer;
+      user-select:none;
+      transition:.2s ease;
+    }
+
+    .opt input:checked + label{
+      border-color:var(--primary);
+      background:#dbeafe;
+      color:#0f172a;
+    }
+
+    .role-box{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px 16px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+
+    .role-title{
+      font-size:22px;
+      font-weight:900;
+      margin:0 0 10px;
+    }
+
+    .role-options{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .role-options .opt{
+      min-width:200px;
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:24px;
+    }
+
+    button, .link-btn{
+      appearance:none;
+      border:none;
+      border-radius:16px;
+      padding:16px 20px;
+      font-size:18px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      background:var(--primary-dark);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      color:#1f2937;
+      border:2px solid #cbd5e1;
+    }
+
+    .btn-copy{
+      background:#0f172a;
+      color:#fff;
+    }
+
+    .btn-copy:hover{
+      background:#111827;
+    }
+
+    .btn-share{
+      background:#065f46;
+      color:#fff;
+    }
+
+    .btn-share:hover{
+      background:#064e3b;
+    }
+
+    .btn-line{
+      background:#06c755;
+      color:#fff;
+    }
+
+    .btn-line:hover{
+      background:#04a748;
+    }
+
+    .btn-official{
+      background:#fff;
+      color:#1f2937;
+      border:2px solid #cbd5e1;
+    }
+
+    .result{
+      display:none;
+      margin-top:22px;
+    }
+
+    .result-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:22px 18px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:15px;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+
+    .danger{ background:var(--soft-red); color:var(--danger); }
+    .warn{ background:var(--soft-yellow); color:var(--warn); }
+    .ok{ background:var(--soft-green); color:var(--ok); }
+    .info{ background:var(--soft-blue); color:var(--primary-dark); }
+
+    .big{
+      font-size:28px;
+      font-weight:900;
+      line-height:1.4;
+      margin:6px 0 10px;
+    }
+
+    .sub{
+      color:var(--muted);
+      font-size:17px;
+      margin:0;
+    }
+
+    .year-box{
+      background:#f8fafc;
+      border:1px solid #dbe3ee;
+      border-radius:18px;
+      padding:16px;
+      margin-top:12px;
+    }
+
+    .year-box .year-label{
+      font-size:16px;
+      font-weight:800;
+      color:#334155;
+      margin-bottom:6px;
+    }
+
+    .year-box .year-value{
+      font-size:28px;
+      font-weight:900;
+      line-height:1.3;
+      color:#0f172a;
+      margin-bottom:6px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .mini{
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:16px;
+      padding:14px;
+    }
+
+    .mini h3{
+      margin:0 0 6px;
+      font-size:18px;
+    }
+
+    .mini p{
+      margin:0;
+      font-size:16px;
+    }
+
+    .consult-box{
+      background:#f8fafc;
+      border:1px solid #dbe3ee;
+      border-radius:16px;
+      padding:14px;
+      margin-top:12px;
+    }
+
+    .consult-box h3{
+      margin:0 0 6px;
+      font-size:18px;
+    }
+
+    .list{
+      margin:10px 0 0;
+      padding-left:1.2em;
+      font-size:17px;
+    }
+
+    .video-links .group-title{
+      margin-top:14px;
+      font-size:18px;
+      font-weight:800;
+    }
+
+    .video-links a{
+      display:block;
+      text-decoration:none;
+      background:#f8fafc;
+      border:1px solid #dbe3ee;
+      color:#0f172a;
+      padding:14px 16px;
+      border-radius:14px;
+      margin-top:10px;
+      font-size:17px;
+      font-weight:700;
+    }
+
+    .video-links a:hover{
+      background:#eef6ff;
+      border-color:#bfd7ff;
+    }
+
+    .recommend{
+      background:#eff6ff;
+      border:2px solid #bfdbfe;
+    }
+
+    .copy-status{
+      margin-top:10px;
+      font-size:16px;
+      font-weight:700;
+      color:var(--primary-dark);
+      display:none;
+    }
+
+    .small-note{
+      margin-top:10px;
+      font-size:15px;
+      color:#475569;
+    }
+
+    .footer-space{
+      height:24px;
+    }
+
+    @media (max-width:700px){
+      .hero h1{ font-size:26px; }
+      .q-title{ font-size:18px; }
+      .grid{ grid-template-columns:1fr; }
+      .big{ font-size:24px; }
+      .opt label{
+        font-size:19px;
+        padding:22px 14px;
+        min-height:72px;
+      }
+      .year-box .year-value{
+        font-size:24px;
+      }
+      .hero-strong{
+        font-size:18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>志木モデル チェックリスト</h1>
+      <p>
+        <span class="hero-strong">60歳を過ぎたら、一度は確認してください。</span>
+        今は元気でも、将来の住まいと暮らしは少しずつ変わります。<br>
+        家族に迷惑をかけたくないと思っている方へ。まずは今の状態を見てみてください。
+      </p>
+    </div>
+
+    <div class="note">
+      このチェックは、<strong>空き家になる前の変化</strong>に気づくための入口です。<br>
+      診断で終わりではなく、<strong>「今どう動くか」</strong>につなげるために使います。<br><br>
+      <strong>ご本人だけでなく、ご家族が一緒に確認しても大丈夫です。</strong>
+    </div>
+
+    <div class="sticky-top">
+      <div class="progress-card">
+        <div class="progress-row">
+          <div>回答の進み具合</div>
+          <div><span id="answeredCount">0</span> / 30</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <form id="checkForm">
+      <div class="step-wrap active" data-step="0">
+        <div class="role-box">
+          <div class="role-title">どなたの立場で確認しますか</div>
+          <p class="desc">結果の文章を、本人向けまたは家族向けに切り替えます。</p>
+          <div class="role-options">
+            <div class="opt">
+              <input type="radio" id="role_self" name="userRole" value="self" checked>
+              <label for="role_self">本人として確認する</label>
+            </div>
+            <div class="opt">
+              <input type="radio" id="role_family" name="userRole" value="family">
+              <label for="role_family">家族として確認する</label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-primary" id="startBtn">チェックを始める</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-wrap" data-step="1">
+        <section class="section">
+          <h2>住まい・管理</h2>
+          <p class="desc">家の維持や、住み続ける力に関する質問です。</p>
+          <div class="section-message">最初は「住まい」です。今の家の状態を見ていきます。</div>
+
+          <div class="q">
+            <div class="q-title">1. 住んでいる家の修繕が必要だと感じていますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q1_0" name="q1" value="0"><label for="q1_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q1_1" name="q1" value="1"><label for="q1_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">2. 家の中で危ないと感じる場所がありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q2_0" name="q2" value="0"><label for="q2_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q2_1" name="q2" value="1"><label for="q2_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">3. 家の掃除や片付けが前より大変になってきましたか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q3_0" name="q3" value="0"><label for="q3_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q3_1" name="q3" value="1"><label for="q3_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">4. 家の将来について、まだ決めていないと感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q4_0" name="q4" value="0"><label for="q4_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q4_1" name="q4" value="1"><label for="q4_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">5. 家をこの先も維持できるか不安がありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q5_0" name="q5" value="0"><label for="q5_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q5_1" name="q5" value="1"><label for="q5_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-primary nextBtn">次へ</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="step-wrap" data-step="2">
+        <section class="section">
+          <h2>生活機能</h2>
+          <p class="desc">外出、買い物、家事など、毎日の暮らしに関する質問です。</p>
+          <div class="section-message">次は「生活機能」です。毎日の暮らしを見ます。</div>
+
+          <div class="q">
+            <div class="q-title">6. 一人で外出することが減ってきましたか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q6_0" name="q6" value="0"><label for="q6_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q6_1" name="q6" value="1"><label for="q6_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">7. 買い物が不便だと感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q7_0" name="q7" value="0"><label for="q7_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q7_1" name="q7" value="1"><label for="q7_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">8. 食事の準備が負担に感じることがありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q8_0" name="q8" value="0"><label for="q8_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q8_1" name="q8" value="1"><label for="q8_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">9. ゴミ出しや家のまわりの手入れが負担ですか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q9_0" name="q9" value="0"><label for="q9_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q9_1" name="q9" value="1"><label for="q9_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">10. 公共交通や移動が前より難しくなってきましたか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q10_0" name="q10" value="0"><label for="q10_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q10_1" name="q10" value="1"><label for="q10_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary prevBtn">戻る</button>
+            <button type="button" class="btn-primary nextBtn">次へ</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="step-wrap" data-step="3">
+        <section class="section">
+          <h2>健康</h2>
+          <p class="desc">体調や服薬、物忘れなどに関する質問です。</p>
+          <div class="section-message">次は「健康」です。あと半分です。</div>
+
+          <div class="q">
+            <div class="q-title">11. 通院や薬の管理が難しいと感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q11_0" name="q11" value="0"><label for="q11_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q11_1" name="q11" value="1"><label for="q11_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">12. 体力が落ちたと感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q12_0" name="q12" value="0"><label for="q12_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q12_1" name="q12" value="1"><label for="q12_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">13. 物忘れが増えてきたと感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q13_0" name="q13" value="0"><label for="q13_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q13_1" name="q13" value="1"><label for="q13_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">14. 夜に不安を感じることがありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q14_0" name="q14" value="0"><label for="q14_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q14_1" name="q14" value="1"><label for="q14_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">15. 入院や大きな体調変化が心配ですか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q15_0" name="q15" value="0"><label for="q15_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q15_1" name="q15" value="1"><label for="q15_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary prevBtn">戻る</button>
+            <button type="button" class="btn-primary nextBtn">次へ</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="step-wrap" data-step="4">
+        <section class="section">
+          <h2>人間関係・孤立</h2>
+          <p class="desc">家族、近所、相談相手とのつながりに関する質問です。</p>
+          <div class="section-message">次は「人間関係・孤立」です。あと少しです。</div>
+
+          <div class="q">
+            <div class="q-title">16. 近所の人と話す機会が少ないですか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q16_0" name="q16" value="0"><label for="q16_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q16_1" name="q16" value="1"><label for="q16_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">17. 家族と連絡を取る回数が減っていますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q17_0" name="q17" value="0"><label for="q17_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q17_1" name="q17" value="1"><label for="q17_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">18. 近所に頼れる人がいないと感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q18_0" name="q18" value="0"><label for="q18_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q18_1" name="q18" value="1"><label for="q18_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">19. 相談できる人が少ない、またはいないと感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q19_0" name="q19" value="0"><label for="q19_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q19_1" name="q19" value="1"><label for="q19_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">20. 不安や孤独を感じることがありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q20_0" name="q20" value="0"><label for="q20_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q20_1" name="q20" value="1"><label for="q20_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary prevBtn">戻る</button>
+            <button type="button" class="btn-primary nextBtn">次へ</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="step-wrap" data-step="5">
+        <section class="section">
+          <h2>お金・手続き</h2>
+          <p class="desc">生活費、手続き、通帳管理などに関する質問です。</p>
+          <div class="section-message">次は「お金・手続き」です。ここも大事です。</div>
+
+          <div class="q">
+            <div class="q-title">21. 生活費に不安を感じることがありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q21_0" name="q21" value="0"><label for="q21_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q21_1" name="q21" value="1"><label for="q21_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">22. 将来の収入に不安がありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q22_0" name="q22" value="0"><label for="q22_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q22_1" name="q22" value="1"><label for="q22_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">23. 貯金が減ってきていると感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q23_0" name="q23" value="0"><label for="q23_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q23_1" name="q23" value="1"><label for="q23_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">24. 通帳や印鑑の管理に不安がありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q24_0" name="q24" value="0"><label for="q24_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q24_1" name="q24" value="1"><label for="q24_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">25. 手続きや契約が難しいと感じますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q25_0" name="q25" value="0"><label for="q25_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q25_1" name="q25" value="1"><label for="q25_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary prevBtn">戻る</button>
+            <button type="button" class="btn-primary nextBtn">次へ</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="step-wrap" data-step="6">
+        <section class="section">
+          <h2>相続・将来不安</h2>
+          <p class="desc">家の今後、相続、将来の見通しに関する質問です。</p>
+          <div class="section-message">最後は「相続・将来不安」です。ここまで来ればあと少しです。</div>
+
+          <div class="q">
+            <div class="q-title">26. 相続について考えたことが少ないですか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q26_0" name="q26" value="0"><label for="q26_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q26_1" name="q26" value="1"><label for="q26_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">27. 家の将来について家族と話していませんか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q27_0" name="q27" value="0"><label for="q27_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q27_1" name="q27" value="1"><label for="q27_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">28. 将来の生活を具体的に想像しにくいですか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q28_0" name="q28" value="0"><label for="q28_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q28_1" name="q28" value="1"><label for="q28_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">29. この先、住み続けることに不安がありますか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q29_0" name="q29" value="0"><label for="q29_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q29_1" name="q29" value="1"><label for="q29_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="q-title">30. このまま今の生活が続くか不安ですか</div>
+            <div class="options">
+              <div class="opt"><input type="radio" id="q30_0" name="q30" value="0"><label for="q30_0">いいえ</label></div>
+              <div class="opt"><input type="radio" id="q30_1" name="q30" value="1"><label for="q30_1">はい</label></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary prevBtn">戻る</button>
+            <button type="button" class="btn-primary" id="calcBtn">結果を見る</button>
+          </div>
+        </section>
+      </div>
+    </form>
+
+    <div class="result" id="resultArea">
+      <div class="result-card">
+        <div id="riskBadge" class="badge info">結果</div>
+        <div class="big" id="resultTitle"></div>
+        <p class="sub" id="resultText"></p>
+      </div>
+
+      <div class="result-card">
+        <h2>今回見えてきた主なリスク</h2>
+        <div class="grid" id="topRisks"></div>
+      </div>
+
+      <div class="result-card">
+        <h2>この先の見通し</h2>
+        <div class="year-box">
+          <div class="year-label">変化が起きやすい目安</div>
+          <div class="year-value" id="futureYears">―</div>
+          <p class="sub" id="futureText"></p>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h2>今した方がいいこと</h2>
+        <ul class="list" id="actionList"></ul>
+      </div>
+
+      <div class="result-card">
+        <h2>まず優先したい相談先</h2>
+        <div id="consultBoxes"></div>
+      </div>
+
+      <div class="result-card">
+        <h2>公的な相談窓口</h2>
+        <p class="sub">
+          志木市の高齢者あんしん相談センター（地域包括支援センター）の案内ページです。<br>
+          まずはここを確認し、必要なら電話や相談につないでください。
+        </p>
+        <div class="actions">
+          <a class="link-btn btn-official" href="https://www.city.shiki.lg.jp/site/kourei-soudan/2842.html" target="_blank" rel="noopener noreferrer">志木市の相談窓口を見る</a>
+        </div>
+        <div class="small-note">
+          ※ 公的な窓口の案内ページです。高齢者や家族、地域住民の相談を受ける総合窓口です。
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h2>結果を共有する</h2>
+        <p class="sub">家族や相談先にそのまま送れるように、結果をコピーしたり共有したりできます。</p>
+        <div class="actions">
+          <button type="button" class="btn-copy" id="copyBtn">結果をコピーする</button>
+          <button type="button" class="btn-share" id="shareBtn">結果を共有する</button>
+        </div>
+        <div class="copy-status" id="copyStatus">コピーしました。</div>
+      </div>
+
+      <div class="result-card">
+        <h2>LINEで相談する</h2>
+        <p class="sub">
+          相談の第一歩はこれで大丈夫です。<br>
+          山口町内会 相談窓口のLINEです。まず友だち追加して、コピーした結果をトークに貼り付けて送ってください。<br>
+          民間の入口として受け、必要に応じて公的な窓口につなぐ想定です。
+        </p>
+        <div class="actions">
+          <a class="link-btn btn-line" href="https://lin.ee/kf5lGQ5" target="_blank" rel="noopener noreferrer">LINEで友だち追加する</a>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h2>あなたへの推奨動画</h2>
+        <div class="video-links" id="videoLinks"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="restartBtn">最初からやり直す</button>
+      </div>
+    </div>
+
+    <div class="footer-space"></div>
+  </div>
+
+  <script>
+    const categories = {
+      housing: { name: "住まい・管理", questions: [1,2,3,4,5] },
+      life: { name: "生活機能", questions: [6,7,8,9,10] },
+      health: { name: "健康", questions: [11,12,13,14,15] },
+      social: { name: "人間関係・孤立", questions: [16,17,18,19,20] },
+      money: { name: "お金・手続き", questions: [21,22,23,24,25] },
+      future: { name: "相続・将来不安", questions: [26,27,28,29,30] }
+    };
+
+    const categoryActions = {
+      housing: {
+        consultTitle: "住まい・管理の相談",
+        consultBody: "住まいの維持や家の将来に不安がある場合は、まず地域包括支援センターで状況整理を行い、必要に応じて住まい相談や住宅管理支援につなげていく。",
+        consultList: [
+          "地域包括支援センターで住まいの整理について相談する",
+          "住まい相談や住宅の管理支援につなぐ",
+          "必要に応じて家族と家の今後を話し合う"
+        ],
+        videos: [
+          { title: "家を空き家にしないための3つの行動", url: "#" },
+          { title: "60歳から始める住まい対策", url: "#" }
+        ]
+      },
+      life: {
+        consultTitle: "生活機能の相談",
+        consultBody: "外出、買い物、家事などの負担が大きい場合は、生活のしづらさが今後さらに強くなることがあるため、地域包括支援センターや介護相談へ早めにつなぐ。",
+        consultList: [
+          "地域包括支援センターで生活のしづらさを相談する",
+          "必要に応じて介護認定や生活支援の相談をする",
+          "暮らしの中で負担が大きい場面を整理する"
+        ],
+        videos: [
+          { title: "動けなくなる前にやる3つのこと", url: "#" },
+          { title: "住み続ける力を守る方法", url: "#" }
+        ]
+      },
+      health: {
+        consultTitle: "健康の相談",
+        consultBody: "健康面のリスクが高い場合は、まず地域包括支援センターに相談した上で、かかりつけ医や医療機関に最近の体調変化を伝える。必要に応じて介護や保健師の支援につなぐ。",
+        consultList: [
+          "まず地域包括支援センターに相談する",
+          "かかりつけ医や医療機関に最近の体調変化を伝える",
+          "必要に応じて保健師や介護相談につなぐ"
+        ],
+        videos: [
+          { title: "体調変化を放置しないために", url: "#" },
+          { title: "入院の前に決めておくこと", url: "#" }
+        ]
+      },
+      social: {
+        consultTitle: "人間関係・孤立の相談",
+        consultBody: "孤立の不安が強い場合は、地域包括支援センターや社会福祉協議会につながり、見守りやつながりを増やす方法を一緒に考える。",
+        consultList: [
+          "地域包括支援センターに相談し、つながりを増やす方法を考える",
+          "社会福祉協議会や見守り支援につなぐ",
+          "家族や近しい人に現状を共有する"
+        ],
+        videos: [
+          { title: "孤立を防ぐ具体策", url: "#" },
+          { title: "相談相手がいない時の最初の一歩", url: "#" }
+        ]
+      },
+      money: {
+        consultTitle: "お金・手続きの相談",
+        consultBody: "生活費や手続き、通帳管理に不安がある場合は、地域包括支援センターで整理を始め、必要に応じて金融相談や生活相談につなげていく。",
+        consultList: [
+          "地域包括支援センターに相談して状況整理を始める",
+          "必要に応じて金融相談や生活相談につなぐ",
+          "通帳・印鑑・支払い状況を整理する"
+        ],
+        videos: [
+          { title: "通帳管理が不安な人へ", url: "#" },
+          { title: "老後資金の守り方", url: "#" }
+        ]
+      },
+      future: {
+        consultTitle: "相続・将来不安の相談",
+        consultBody: "相続や家の将来が整理できていない場合は、家族で話し合う機会を持ち、必要に応じて司法書士、法務局、相続相談へつなげる。",
+        consultList: [
+          "家族で家の将来を話し合う",
+          "必要に応じて司法書士や法務局、相続相談につなぐ",
+          "地域包括支援センターで住まいと相続の整理を相談する"
+        ],
+        videos: [
+          { title: "相続を後回しにするとどうなるか", url: "#" },
+          { title: "家の将来を家族で話す方法", url: "#" }
+        ]
+      }
+    };
+
+    const answeredCountEl = document.getElementById("answeredCount");
+    const progressFill = document.getElementById("progressFill");
+    const form = document.getElementById("checkForm");
+    const resultArea = document.getElementById("resultArea");
+    const riskBadge = document.getElementById("riskBadge");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+    const topRisks = document.getElementById("topRisks");
+    const futureYears = document.getElementById("futureYears");
+    const futureText = document.getElementById("futureText");
+    const actionList = document.getElementById("actionList");
+    const consultBoxes = document.getElementById("consultBoxes");
+    const videoLinks = document.getElementById("videoLinks");
+    const copyBtn = document.getElementById("copyBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const copyStatus = document.getElementById("copyStatus");
+    const restartBtn = document.getElementById("restartBtn");
+    const startBtn = document.getElementById("startBtn");
+    const calcBtn = document.getElementById("calcBtn");
+    const nextButtons = document.querySelectorAll(".nextBtn");
+    const prevButtons = document.querySelectorAll(".prevBtn");
+    const steps = document.querySelectorAll(".step-wrap");
+    let currentStep = 0;
+    let lastResultText = "";
+
+    function showStep(step){
+      steps.forEach((el, index) => {
+        el.classList.toggle("active", index === step);
+      });
+      currentStep = step;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress(){
+      let answered = 0;
+      for(let i=1;i<=30;i++){
+        const checked = form.querySelector(`input[name="q${i}"]:checked`);
+        if(checked) answered++;
+      }
+      answeredCountEl.textContent = answered;
+      progressFill.style.width = `${(answered / 30) * 100}%`;
+    }
+
+    function getCategoryScore(arr){
+      return arr.reduce((sum, num) => {
+        const checked = form.querySelector(`input[name="q${num}"]:checked`);
+        return sum + (checked ? Number(checked.value) : 0);
+      }, 0);
+    }
+
+    function allAnswered(){
+      for(let i=1;i<=30;i++){
+        if(!form.querySelector(`input[name="q${i}"]:checked`)){
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function getRole(){
+      const checked = form.querySelector('input[name="userRole"]:checked');
+      return checked ? checked.value : "self";
+    }
+
+    function uniqueList(arr){
+      return [...new Set(arr)];
+    }
+
+    function getRoleTexts(role){
+      if(role === "family"){
+        return {
+          actionIntro: "ご家族として、まず勧めてみたいこと",
+          consultIntro: "ご家族として、まずつないでみたい相談先"
+        };
+      }
+      return {
+        actionIntro: "今した方がいいこと",
+        consultIntro: "まず優先したい相談先"
+      };
+    }
+
+    function buildCopyText(sorted, total, level, summary, detail, yearsLabel, future, actions, consultTexts, role){
+      const riskNames = sorted.slice(0,3).map(([key, score]) => `${categories[key].name}（5問中${score}）`).join("、");
+      const actionLines = actions.map((item, index) => `${index + 1}. ${item}`).join("\n");
+      const consultSection = consultTexts.map(item => `・${item}`).join("\n");
+      const roleLabel = role === "family" ? "家族として確認" : "本人として確認";
+
+      return [
+        "【志木モデル チェック結果】",
+        "",
+        `確認した立場：${roleLabel}`,
+        `合計リスク数：${total} / 30`,
+        `判定：${level}`,
+        `結果：${summary}`,
+        "",
+        "■ 今の状態",
+        detail,
+        "",
+        "■ 主なリスク",
+        riskNames,
+        "",
+        "■ この先の見通し",
+        `変化が起きやすい目安：${yearsLabel}`,
+        future,
+        "",
+        "■ 今した方がいいこと",
+        actionLines,
+        "",
+        "■ まず優先したい相談先",
+        consultSection,
+        "",
+        "■ 公的な相談窓口",
+        "志木市 高齢者あんしん相談センター（地域包括支援センター）案内ページ",
+        "https://www.city.shiki.lg.jp/site/kourei-soudan/2842.html",
+        "",
+        "■ LINE相談先",
+        "山口町内会 相談窓口",
+        "https://lin.ee/kf5lGQ5",
+        "まず友だち追加して、この結果を貼り付けて送ってください。"
+      ].join("\n");
+    }
+
+    function validateCurrentStep(step){
+      if(step === 0) return true;
+      const stepEl = document.querySelector(`.step-wrap[data-step="${step}"]`);
+      const radios = stepEl.querySelectorAll('input[type="radio"]');
+      const names = [...new Set([...radios].map(r => r.name))];
+      for(const name of names){
+        if(!stepEl.querySelector(`input[name="${name}"]:checked`)){
+          return false;
+        }
+      }
+      return true;
+    }
+
+    startBtn.addEventListener("click", () => {
+      showStep(1);
+    });
+
+    nextButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if(!validateCurrentStep(currentStep)){
+          alert("このページの質問にすべて答えてください。");
+          return;
+        }
+        showStep(currentStep + 1);
+      });
+    });
+
+    prevButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        showStep(currentStep - 1);
+      });
+    });
+
+    form.addEventListener("change", updateProgress);
+
+    calcBtn.addEventListener("click", () => {
+      if(!allAnswered()){
+        alert("30問すべてに答えてください。");
+        return;
+      }
+
+      const role = getRole();
+      const roleTexts = getRoleTexts(role);
+
+      const scores = {};
+      Object.keys(categories).forEach(key => {
+        scores[key] = getCategoryScore(categories[key].questions);
+      });
+
+      const total = Object.values(scores).reduce((a,b) => a+b, 0);
+      const sorted = Object.entries(scores).sort((a,b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        return categories[a[0]].name.localeCompare(categories[b[0]].name, "ja");
+      });
+
+      let level = "";
+      let badgeClass = "info";
+      let summary = "";
+      let detail = "";
+      let yearsLabel = "";
+      let future = "";
+      let actions = [];
+
+      if(total <= 4){
+        level = "今は大きな不安は強くありません";
+        badgeClass = "ok";
+        summary = "今は比較的安定しています";
+        detail = role === "family"
+          ? "大きな崩れはまだ強くありません。ただし、小さな変化は将来の生活や住まいに影響します。ご家族として今のうちから話し合いを始めると安心です。"
+          : "大きな崩れはまだ強くありません。ただし、小さな変化は将来の生活や住まいに影響します。";
+        yearsLabel = "5年〜10年";
+        future = role === "family"
+          ? "この状態なら、今のうちに家の将来や相談先を整理しておくことで、先の不安をかなり減らせます。ご家族で早めに共有しておくと安心です。"
+          : "この状態なら、今のうちに家の将来や相談先を整理しておくことで、先の不安をかなり減らせます。";
+        actions = role === "family"
+          ? [
+              "ご本人と家の将来について一度だけでも話してみる",
+              "通帳・印鑑・重要書類の場所を一緒に確認する",
+              "地域包括支援センターの連絡先を控えておく"
+            ]
+          : [
+              "家の将来について、家族と一度だけでも話しておく",
+              "通帳・印鑑・重要書類の場所を整理しておく",
+              "地域包括支援センターの連絡先を控えておく"
+            ];
+      } else if(total <= 9){
+        level = "小さな変化が出始めています";
+        badgeClass = "warn";
+        summary = "早めに見直したい段階です";
+        detail = role === "family"
+          ? "今はまだ大きな問題に見えなくても、暮らしの変化が少しずつ重なり始めています。ご家族として早めに気づける段階です。"
+          : "今はまだ大きな問題に見えなくても、暮らしの変化が少しずつ重なり始めています。";
+        yearsLabel = "3年〜7年";
+        future = role === "family"
+          ? "このまま支援が入らないと、3年〜7年の間に生活維持や家の管理に不安が出てくる可能性があります。ご家族から声をかけることが大切です。"
+          : "このまま支援が入らないと、3年〜7年の間に生活維持や家の管理に不安が出てくる可能性があります。";
+        actions = role === "family"
+          ? [
+              "気になることを一緒に1つだけ書き出してみる",
+              "相談できる人や家族内の役割を決める",
+              "早めに地域包括支援センターへの相談を勧める"
+            ]
+          : [
+              "気になることを1つだけ書き出す",
+              "相談できる家族や知人を1人決める",
+              "早めに地域包括支援センターへ相談する"
+            ];
+      } else if(total <= 14){
+        level = "判断を先送りしやすい状態です";
+        badgeClass = "warn";
+        summary = "早めの相談が必要です";
+        detail = role === "family"
+          ? "複数の不安が重なり始め、生活や住まいの整理が止まりやすい状態です。ご家族から一緒に相談へつなぐことが大切です。"
+          : "複数の不安が重なり始め、生活や住まいの整理が止まりやすい状態です。";
+        yearsLabel = "3年〜5年";
+        future = role === "family"
+          ? "このままだと、3年〜5年以内に大きな生活の転機が訪れ、住まいの見直しが必要になる可能性があります。早めに相談先へつなぐことが大切です。"
+          : "このままだと、3年〜5年以内に大きな生活の転機が訪れ、住まいの見直しが必要になる可能性があります。";
+        actions = role === "family"
+          ? [
+              "今困っていることを上位3つまで一緒に整理する",
+              "地域包括支援センターへの相談を一緒に進める",
+              "家・お金・健康のうち、最も心配な1分野から動く"
+            ]
+          : [
+              "今困っていることを上位3つまで整理する",
+              "地域包括支援センターに相談して、社会福祉士と状況整理を始める",
+              "家・お金・健康のうち、最も心配な1分野から動く"
+            ];
+      } else if(total <= 19){
+        level = "複数の変化が重なっています";
+        badgeClass = "danger";
+        summary = "支援につながる段階です";
+        detail = role === "family"
+          ? "一人で抱えるには重くなってきています。生活の維持と住まいの管理が同時に難しくなりやすい状態です。ご家族として早めに支援につなぐ段階です。"
+          : "一人で抱えるには重くなってきています。生活の維持と住まいの管理が同時に難しくなりやすい状態です。";
+        yearsLabel = "1年〜3年";
+        future = role === "family"
+          ? "支援がないまま進むと、1年〜3年以内に生活環境が大きく変わり、空き家化のリスクも高まります。ご家族からの働きかけが重要です。"
+          : "支援がないまま進むと、1年〜3年以内に生活環境が大きく変わり、空き家化のリスクも高まります。";
+        actions = role === "family"
+          ? [
+              "できるだけ早く地域包括支援センターへの相談を進める",
+              "家族の中で現状共有を行う",
+              "必要に応じて医療・介護・住まい・法律の支援先につなぐ"
+            ]
+          : [
+              "できるだけ早く地域包括支援センターへ相談する",
+              "家族にも現状を共有する",
+              "必要に応じて医療・介護・住まい・法律の支援先につなぐ"
+            ];
+      } else {
+        level = "早めの対応が必要です";
+        badgeClass = "danger";
+        summary = "今すぐ支援につながりたい状態です";
+        detail = role === "family"
+          ? "生活の安定が大きく揺らいでおり、住み続けることや家の維持が難しくなる可能性があります。ご家族として早急に支援につなぐことが大切です。"
+          : "生活の安定が大きく揺らいでおり、住み続けることや家の維持が難しくなる可能性があります。";
+        yearsLabel = "近い将来";
+        future = role === "family"
+          ? "近い将来、住まいの継続が難しくなることがあります。今のうちに早急に支援を入れることが重要です。"
+          : "近い将来、住まいの継続が難しくなることがあります。今のうちに支援を入れることが重要です。";
+        actions = role === "family"
+          ? [
+              "地域包括支援センターへ早急に相談する",
+              "家族で役割分担を決める",
+              "必要に応じて介護・医療・住まい・金融・法律の支援を受ける"
+            ]
+          : [
+              "地域包括支援センターへ早急に相談する",
+              "社会福祉士を中心に状況を整理する",
+              "必要に応じて介護・医療・住まい・金融・法律の支援を受ける"
+            ];
+      }
+
+      riskBadge.className = `badge ${badgeClass}`;
+      riskBadge.textContent = level;
+      resultTitle.textContent = summary;
+      resultText.textContent = detail;
+      futureYears.textContent = yearsLabel;
+      futureText.textContent = future;
+
+      topRisks.innerHTML = "";
+      sorted.slice(0,3).forEach(([key, score]) => {
+        const div = document.createElement("div");
+        div.className = "mini";
+        div.innerHTML = `
+          <h3>${categories[key].name}</h3>
+          <p>5問中 ${score} 個のリスクが見えています。</p>
+        `;
+        topRisks.appendChild(div);
+      });
+
+      actionList.innerHTML = "";
+      actions.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        actionList.appendChild(li);
+      });
+
+      consultBoxes.innerHTML = "";
+      const consultTexts = [];
+      sorted.slice(0,3).forEach(([key]) => {
+        const data = categoryActions[key];
+        consultTexts.push(`${data.consultTitle}：${data.consultBody}`);
+
+        const box = document.createElement("div");
+        box.className = "consult-box";
+        box.innerHTML = `<h3>${data.consultTitle}</h3><p class="sub">${data.consultBody}</p>`;
+
+        const ul = document.createElement("ul");
+        ul.className = "list";
+        data.consultList.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = role === "family"
+            ? item.replace("相談する", "相談を勧める").replace("話し合う", "話し合ってみる")
+            : item;
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        consultBoxes.appendChild(box);
+      });
+
+      videoLinks.innerHTML = "";
+      sorted.slice(0,3).forEach(([key], index) => {
+        const title = document.createElement("div");
+        title.className = "group-title";
+        title.textContent = index === 0
+          ? `あなたへの推奨動画（${categories[key].name}）`
+          : `${categories[key].name}に関する動画`;
+        videoLinks.appendChild(title);
+
+        categoryActions[key].videos.forEach((v, videoIndex) => {
+          const a = document.createElement("a");
+          a.href = v.url;
+          a.textContent = `▶ ${v.title}`;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          if(index === 0 && videoIndex === 0){
+            a.classList.add("recommend");
+          }
+          videoLinks.appendChild(a);
+        });
+      });
+
+      lastResultText = buildCopyText(sorted, total, level, summary, detail, yearsLabel, future, actions, consultTexts, role);
+
+      copyStatus.style.display = "none";
+      resultArea.style.display = "block";
+      resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if(!lastResultText){
+        alert("先に結果を出してください。");
+        return;
+      }
+
+      try{
+        await navigator.clipboard.writeText(lastResultText);
+        copyStatus.textContent = "コピーしました。家族や相談先にそのまま貼り付けできます。";
+        copyStatus.style.display = "block";
+      }catch(e){
+        copyStatus.textContent = "コピーに失敗しました。表示された内容を手動でコピーしてください。";
+        copyStatus.style.display = "block";
+        alert(lastResultText);
+      }
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      if(!lastResultText){
+        alert("先に結果を出してください。");
+        return;
+      }
+
+      try{
+        if (navigator.share) {
+          await navigator.share({
+            title: "志木モデル チェック結果",
+            text: lastResultText
+          });
+        } else {
+          await navigator.clipboard.writeText(lastResultText);
+          copyStatus.textContent = "共有機能が使えないため、結果をコピーしました。LINEやメールに貼り付けて送ってください。";
+          copyStatus.style.display = "block";
+        }
+      }catch(e){
+        // 共有キャンセル時は何もしない
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      form.reset();
+      resultArea.style.display = "none";
+      copyStatus.style.display = "none";
+      lastResultText = "";
+      showStep(0);
+      updateProgress();
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
